@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SiddhatvaLogo from "@/components/ui/SiddhatvaLogo";
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -67,20 +68,7 @@ export default function ShowcaseHeader() {
             className="-ml-1 flex items-center gap-2.5 rounded-lg px-1 py-1 outline-none transition-transform duration-150 ease-out active:scale-[0.97]"
           >
             <span className="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-[8px] bg-[#111111] text-white shadow-2xs ring-1 ring-black/10">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 32 32"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M9 10.5C9 9.67 9.67 9 10.5 9H22C22.55 9 23 9.45 23 10V11C23 11.55 22.55 12 22 12H13C12.45 12 12 12.45 12 13V14.5C12 15.05 12.45 15.5 13 15.5H19.5C21.43 15.5 23 17.07 23 19V21.5C23 22.33 22.33 23 21.5 23H10C9.45 23 9 22.55 9 22V21C9 20.45 9.45 20 10 20H19C19.55 20 20 19.55 20 19V17.5C20 16.95 19.55 16.5 19 16.5H12.5C10.57 16.5 9 14.93 9 13V10.5Z"
-                  fill="#F5F4F2"
-                />
-                <circle cx="21" cy="10.5" r="1.2" fill="#C5A880" />
-                <circle cx="11" cy="21.5" r="1.2" fill="#C5A880" />
-              </svg>
+              <SiddhatvaLogo size={20} strokeWidth={5} />
             </span>
             <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#111111]">
               siddhatva design
