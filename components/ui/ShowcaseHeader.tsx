@@ -67,10 +67,20 @@ export default function ShowcaseHeader() {
             href="/"
             className="-ml-1 flex items-center gap-2.5 rounded-lg px-1 py-1 outline-none transition-transform duration-150 ease-out active:scale-[0.97]"
           >
-            <span className="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-[8px] bg-[#111111] text-white shadow-2xs ring-1 ring-black/10">
+            <span
+              className={`relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-[8px] shadow-2xs ring-1 transition-colors ${
+                scrolled
+                  ? "bg-[#111111] text-white ring-black/10"
+                  : "bg-white/15 text-white ring-white/25 backdrop-blur-md"
+              }`}
+            >
               <SiddhatvaLogo size={20} strokeWidth={5} />
             </span>
-            <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#111111]">
+            <span
+              className={`text-[15px] font-semibold tracking-[-0.02em] transition-colors ${
+                scrolled ? "text-[#111111]" : "text-white"
+              }`}
+            >
               siddhatva design
             </span>
           </Link>
@@ -91,9 +101,13 @@ export default function ShowcaseHeader() {
                     paddingBottom: "7px",
                   }}
                   className={`rounded-full text-[13.5px] font-medium outline-none transition-all duration-150 ease-out whitespace-nowrap ${
-                    isActive
-                      ? "text-[#111111] bg-black/[0.08] font-semibold"
-                      : "text-neutral-600 hover:text-[#111111] hover:bg-black/[0.04]"
+                    scrolled
+                      ? isActive
+                        ? "text-[#111111] bg-black/[0.08] font-semibold"
+                        : "text-neutral-600 hover:text-[#111111] hover:bg-black/[0.04]"
+                      : isActive
+                        ? "text-white bg-white/15 font-semibold"
+                        : "text-white/75 hover:text-white hover:bg-white/10"
                   }`}
                 >
                   {item.label}
@@ -111,9 +125,13 @@ export default function ShowcaseHeader() {
                 width: "42px",
               }}
               title="Open Atelier Admin Portal"
-              className="hidden sm:inline-flex items-center justify-center rounded-full border border-black/10 bg-white/80 hover:bg-neutral-100 text-[#111111] transition-all shadow-2xs cursor-pointer"
+              className={`hidden sm:inline-flex items-center justify-center rounded-full border transition-all shadow-2xs cursor-pointer ${
+                scrolled
+                  ? "border-black/10 bg-white/80 hover:bg-neutral-100 text-[#111111]"
+                  : "border-white/20 bg-white/10 hover:bg-white/20 text-white backdrop-blur-md"
+              }`}
             >
-              <svg className="w-4 h-4 text-neutral-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
@@ -126,7 +144,11 @@ export default function ShowcaseHeader() {
                 paddingRight: "34px",
                 height: "42px",
               }}
-              className="inline-flex items-center justify-center rounded-full bg-[#111111] text-[13.5px] font-medium text-white outline-none transition-all duration-150 hover:bg-neutral-800 active:scale-[0.98] shadow-sm whitespace-nowrap"
+              className={`inline-flex items-center justify-center rounded-full text-[13.5px] font-medium outline-none transition-all duration-150 active:scale-[0.98] shadow-sm whitespace-nowrap ${
+                scrolled
+                  ? "bg-[#111111] text-white hover:bg-neutral-800"
+                  : "bg-white text-[#111111] hover:bg-[#f2e3cc]"
+              }`}
             >
               <span>Start a Project</span>
             </Link>
@@ -137,7 +159,11 @@ export default function ShowcaseHeader() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle mobile menu"
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden p-2 rounded-lg text-neutral-700 hover:text-black hover:bg-black/5 transition-colors cursor-pointer"
+              className={`lg:hidden p-2 rounded-lg transition-colors cursor-pointer ${
+                scrolled
+                  ? "text-neutral-700 hover:text-black hover:bg-black/5"
+                  : "text-white/85 hover:text-white hover:bg-white/10"
+              }`}
             >
               {mobileMenuOpen ? (
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

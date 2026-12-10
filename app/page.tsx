@@ -1,9 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import ShowcaseHeader from "@/components/ui/ShowcaseHeader";
-import HeroStatement from "@/components/ui/HeroStatement";
-import TasteVillaCard from "@/components/ui/TasteVillaCard";
+import HeroShowcaseSection from "@/components/sections/HeroShowcaseSection";
 import VillaCoverflowSection from "@/components/sections/VillaCoverflowSection";
 import AboutStudioSection from "@/components/sections/AboutStudioSection";
 import ArchitecturalStandardsSection from "@/components/sections/ArchitecturalStandardsSection";
@@ -26,51 +24,8 @@ export default function Home() {
       {/* ── Fixed Top Header Navigation ── */}
       <ShowcaseHeader />
 
-      {/* ── 01 — HERO SECTION: 2-Column Grid with Interactive 3D Digital Twin ── */}
-      <section
-        aria-labelledby="hero-heading"
-        className="relative isolate w-full overflow-x-clip min-h-[min(100svh,960px)] flex flex-col justify-center"
-      >
-        {/* Organic Stone Texture Background */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_45%,transparent_96%)]"
-        >
-          <img
-            alt=""
-            src="/textures/cleanstone.jpg"
-            className="-scale-x-100 object-cover w-full h-full opacity-40 mix-blend-multiply"
-          />
-        </div>
-
-        {/* Subtle Architectural Grid */}
-        <div className="taste-grid -z-10" />
-
-        {/* 2-Column Hero Grid: Left Copy, Right 3D Card Stack */}
-        <div
-          style={{
-            maxWidth: "1360px",
-            marginLeft: "auto",
-            marginRight: "auto",
-            paddingLeft: "clamp(1.5rem, 5vw, 4rem)",
-            paddingRight: "clamp(1.5rem, 5vw, 4rem)",
-          }}
-          className="w-full grid grid-cols-1 items-center gap-12 pb-20 pt-28 sm:pt-32 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.15fr)] lg:gap-14 xl:gap-20"
-        >
-          {/* Left Column: Architectural Creed & Value Proposition */}
-          <HeroStatement />
-
-          {/* Right Column: Interactive 3D Model Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 35, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.85, delay: 0.18, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="w-full min-w-0 lg:pt-3"
-          >
-            <TasteVillaCard />
-          </motion.div>
-        </div>
-      </section>
+      {/* ── 01 — HERO SECTION: Full-Bleed Architectural Photo & Thumbnail Showcase ── */}
+      <HeroShowcaseSection />
 
       {/* ── 02 — CURATED ESTATES & ARCHITECTURAL PORTFOLIO ── */}
       <VillaCoverflowSection />
