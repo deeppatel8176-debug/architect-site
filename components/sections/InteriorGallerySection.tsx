@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import IntroAnimation, { MAX_SCROLL } from "@/components/ui/scroll-morph-hero";
 import { useSiteContent } from "@/lib/useSiteContent";
 
 interface GalleryImage {
@@ -88,11 +87,8 @@ const GALLERY_ITEMS: GalleryImage[] = [
 ];
 
 export default function InteriorGallerySection() {
-  const sectionRef = useRef<HTMLElement>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [lightboxImage, setLightboxImage] = useState<GalleryImage | null>(null);
-  const [isMerged, setIsMerged] = useState<boolean>(false);
-  const [initialWheelScroll, setInitialWheelScroll] = useState<number>(0);
 
   const categories = [
     "All",
@@ -113,136 +109,13 @@ export default function InteriorGallerySection() {
     ? allGalleryItems
     : allGalleryItems.filter((item) => item.category === selectedCategory);
 
-  // Exact 17 images for the 3D scroll-morph wheel, directly configured from admin
-  const wheelSource = (content?.wheelImages && content.wheelImages.length > 0)
-    ? content.wheelImages
-    : allGalleryItems;
-
-  const galleryMorphItemsData = React.useMemo(() => {
-    return Array.from({ length: 17 }).map((_, i) => {
-      const item = wheelSource[i % wheelSource.length];
-      return {
-        src: item?.src || "/images/project-1.jpg",
-        title: item?.title || `Spatial Study ${i + 1}`,
-        category: item?.category || "Living Spaces",
-      };
-    });
-  }, [wheelSource]);
-
-  const getLenis = () => {
-    return (window as unknown as { lenis?: { stop: () => void; start: () => void; scrollTo: (target: unknown, opts?: unknown) => void } }).lenis;
-  };
-
-  const handleMorphComplete = () => {
-    const lenis = getLenis();
-    setIsMerged(true);
-
-    const alignSectionTop = () => {
-      if (sectionRef.current) {
-        if (lenis) {
-          lenis.scrollTo(sectionRef.current, { offset: -64, immediate: true });
-        } else {
-          const navOffset = 64;
-          const targetY = sectionRef.current.getBoundingClientRect().top + window.scrollY - navOffset;
-          window.scrollTo({ top: Math.max(0, targetY), behavior: "instant" });
-        }
-      }
-    };
-
-    alignSectionTop();
-    requestAnimationFrame(alignSectionTop);
-    setTimeout(() => {
-      alignSectionTop();
-      lenis?.start();
-    }, 400);
-  };
-
-  const handleCardClick = (index: number) => {
-    const morphItem = galleryMorphItemsData[index % galleryMorphItemsData.length];
-    if (morphItem) {
-      const match = allGalleryItems.find((g) => g.src === morphItem.src);
-      setLightboxImage({
-        id: match?.id || `wheel-${index}`,
-        src: morphItem.src,
-        title: morphItem.title,
-        category: (morphItem.category as any) || "Living Spaces",
-        description: match?.description || "Curated architectural study from our bespoke spatial archive.",
-      });
-    }
-  };
-
-  // ── REVERSE SCROLL HANDLER: When at top of gallery grid, scrolling UP returns to the 3D wheel effect ──
-  useEffect(() => {
-    if (!isMerged) return;
-
-    let isThrottled = false;
-    const handleReverseWheel = (e: WheelEvent) => {
-      if (isThrottled) return;
-      // User is scrolling UP
-      if (e.deltaY < -15) {
-        const section = sectionRef.current;
-        if (!section) return;
-        const rect = section.getBoundingClientRect();
-        // If the top of the gallery section is at the top of the viewport (near navbar 64px)
-        if (rect.top >= 40 && rect.top <= 100) {
-          isThrottled = true;
-          const lenis = getLenis();
-          lenis?.stop();
-          if (lenis) {
-            lenis.scrollTo(section, { offset: -64, immediate: true });
-          }
-          setInitialWheelScroll(MAX_SCROLL - 150); // Resume near 92% of rotation
-          setIsMerged(false);
-          setTimeout(() => {
-            isThrottled = false;
-          }, 700);
-        }
-      }
-    };
-
-    let touchStartY = 0;
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].clientY;
-    };
-    const handleTouchMove = (e: TouchEvent) => {
-      const touchY = e.touches[0].clientY;
-      const deltaY = touchStartY - touchY;
-      // Negative deltaY means swiping downwards (scrolling UP towards previous section)
-      if (deltaY < -25) {
-        const section = sectionRef.current;
-        if (!section) return;
-        const rect = section.getBoundingClientRect();
-        if (rect.top >= 40 && rect.top <= 100) {
-          const lenis = getLenis();
-          lenis?.stop();
-          if (lenis) {
-            lenis.scrollTo(section, { offset: -64, immediate: true });
-          }
-          setInitialWheelScroll(MAX_SCROLL - 150);
-          setIsMerged(false);
-        }
-      }
-    };
-
-    window.addEventListener("wheel", handleReverseWheel, { passive: false });
-    window.addEventListener("touchstart", handleTouchStart, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: false });
-
-    return () => {
-      window.removeEventListener("wheel", handleReverseWheel);
-      window.removeEventListener("touchstart", handleTouchStart);
-      window.removeEventListener("touchmove", handleTouchMove);
-    };
-  }, [isMerged]);
-
   return (
     <section
-      ref={sectionRef}
       id="gallery"
       aria-labelledby="interior-gallery-heading"
       style={{
-        paddingTop: isMerged ? "4.5rem" : "1.5rem",
-        paddingBottom: isMerged ? "7rem" : "1.5rem",
+        paddingTop: "5rem",
+        paddingBottom: "7rem",
       }}
       className="relative w-full bg-[#f5f4f2] text-[#111111] border-t border-black/[0.07] scroll-mt-16"
     >
@@ -256,60 +129,14 @@ export default function InteriorGallerySection() {
         }}
         className="w-full"
       >
-        {/* ── UNIFIED GALLERY STAGE: 3D Morph Arc First, Then Masonry Gallery Grid ── */}
-        <AnimatePresence mode="wait">
-          {!isMerged ? (
-            /* ── FIRST: 3D SCROLL-MORPH ARC STAGE (Screen is 100% stuck until complete) ── */
-            <motion.div
-              key="morph-stage"
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.98 }}
-              transition={{ duration: 0.45 }}
-              className="relative w-full rounded-3xl overflow-hidden shadow-2xs"
-            >
-              <IntroAnimation
-                items={galleryMorphItemsData}
-                containerElementRef={sectionRef}
-                initialScroll={initialWheelScroll}
-                title="Spatial details & tactile craft."
-                subtitle="SCROLL DOWN WHEEL TO ROTATE & ENTER GALLERY"
-                arcTitle="Curated Architectural Twin"
-                arcSubtitle="Rotate through our spatial studies — scroll completes directly into the complete photographic archive."
-                onComplete={handleMorphComplete}
-                onSelectImage={handleCardClick}
-              />
-            </motion.div>
-          ) : (
-            /* ── AFTER: SETTLED MASONRY GALLERY GRID ("images as it is") ── */
-            <motion.div
-              key="grid-stage"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="w-full"
-            >
-              {/* Section Header for Gallery Grid */}
-              <div className="flex flex-col items-center text-center mb-6">
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white/80 py-1 px-3.5 text-[12px] font-mono uppercase tracking-widest text-neutral-600 shadow-2xs backdrop-blur-sm">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#111111]" />
-                    Curated Visual Archive
-                  </div>
-
-                  {/* Button to quickly replay 3D Wheel if desired */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setInitialWheelScroll(0);
-                      setIsMerged(false);
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white/80 py-1 px-3 text-[11px] font-mono uppercase tracking-wider text-neutral-500 hover:text-black hover:border-black/30 transition-all cursor-pointer shadow-2xs"
-                  >
-                    <span>↺ Replay 3D Wheel</span>
-                  </button>
-                </div>
+        {/* ── SETTLED MASONRY GALLERY GRID ── */}
+        <div className="w-full">
+          {/* Section Header for Gallery Grid */}
+          <div className="flex flex-col items-center text-center mb-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white/80 py-1 px-3.5 text-[12px] font-mono uppercase tracking-widest text-neutral-600 shadow-2xs backdrop-blur-sm mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#111111]" />
+              Curated Visual Archive
+            </div>
 
                 <h2
                   id="interior-gallery-heading"
@@ -382,9 +209,7 @@ export default function InteriorGallerySection() {
                   </div>
                 ))}
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        </div>
       </div>
 
       {/* Accessible Fullscreen Lightbox Modal */}
