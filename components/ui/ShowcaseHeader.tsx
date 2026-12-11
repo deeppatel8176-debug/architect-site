@@ -33,13 +33,8 @@ export default function ShowcaseHeader() {
   }, []);
 
   const navLinks = [
-    { label: "Projects", href: "#villas" },
-    { label: "Services", href: "#services" },
+    { label: "Work", href: "#villas" },
     { label: "Studio", href: "#studio" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "Experience", href: "#exhibition" },
-    { label: "Process", href: "#process" },
-    { label: "FAQ", href: "#faq" },
     { label: "Contact", href: "#contact" },
   ];
 
@@ -85,57 +80,38 @@ export default function ShowcaseHeader() {
             </span>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-1.5 xl:gap-2.5">
-            {navLinks.map((item) => {
-              const targetId = item.href.replace("#", "");
-              const isActive = activeSection === targetId;
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  style={{
-                    paddingLeft: "18px",
-                    paddingRight: "18px",
-                    paddingTop: "7px",
-                    paddingBottom: "7px",
-                  }}
-                  className={`rounded-full text-[13.5px] font-medium outline-none transition-all duration-150 ease-out whitespace-nowrap ${
-                    scrolled
-                      ? isActive
-                        ? "text-[#111111] bg-black/[0.08] font-semibold"
-                        : "text-neutral-600 hover:text-[#111111] hover:bg-black/[0.04]"
-                      : isActive
-                        ? "text-white bg-white/15 font-semibold"
-                        : "text-white/75 hover:text-white hover:bg-white/10"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Action Button & Mobile Hamburger */}
-          <div className="flex items-center gap-2">
-            <Link
-              href="/admin"
-              style={{
-                height: "42px",
-                width: "42px",
-              }}
-              title="Open Atelier Admin Portal"
-              className={`hidden sm:inline-flex items-center justify-center rounded-full border transition-all shadow-2xs cursor-pointer ${
-                scrolled
-                  ? "border-black/10 bg-white/80 hover:bg-neutral-100 text-[#111111]"
-                  : "border-white/20 bg-white/10 hover:bg-white/20 text-white backdrop-blur-md"
-              }`}
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </Link>
+          {/* Right-Aligned Navigation Links + Start a Project + Mobile Hamburger */}
+          <div className="flex items-center gap-3 sm:gap-5">
+            {/* Desktop Navigation Links (Right Side) */}
+            <div className="hidden lg:flex items-center gap-1.5">
+              {navLinks.map((item) => {
+                const targetId = item.href.replace("#", "");
+                const isActive = activeSection === targetId;
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    style={{
+                      paddingLeft: "18px",
+                      paddingRight: "18px",
+                      paddingTop: "7px",
+                      paddingBottom: "7px",
+                    }}
+                    className={`rounded-full text-[13.5px] font-medium outline-none transition-all duration-150 ease-out whitespace-nowrap ${
+                      scrolled
+                        ? isActive
+                          ? "text-[#111111] bg-black/[0.08] font-semibold"
+                          : "text-neutral-600 hover:text-[#111111] hover:bg-black/[0.04]"
+                        : isActive
+                          ? "text-white bg-white/15 font-semibold"
+                          : "text-white/75 hover:text-white hover:bg-white/10"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
 
             <Link
               href="#contact"
