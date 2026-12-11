@@ -104,14 +104,14 @@ export default function HeroShowcaseSection() {
           transition={{ duration: 0.75, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="flex min-w-0 flex-col items-start w-full pb-2"
         >
-          {/* Primary 2-Line Bold Headline */}
+          {/* Primary 2-Line Editorial Headline (Instrument Serif) */}
           <h1
             id="hero-heading"
-            className="text-[48px] sm:text-[60px] lg:text-[68px] xl:text-[76px] font-bold leading-[1.03] tracking-[-0.035em] text-white mb-7"
+            className="font-serif text-[58px] sm:text-[74px] lg:text-[84px] xl:text-[96px] font-normal leading-[0.95] tracking-[-0.02em] text-[#f5f0e8] mb-8"
           >
-            Architecture. <br />
-            <span className="bg-gradient-to-r from-white via-[#f2e3cc] to-[#c5a880] bg-clip-text text-transparent">
-              Perfected.
+            Architecture <br />
+            <span className="italic bg-gradient-to-r from-[#f5f0e8] via-[#f2e3cc] to-[#c5a880] bg-clip-text text-transparent">
+              perfected.
             </span>
           </h1>
 

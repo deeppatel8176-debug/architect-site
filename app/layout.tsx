@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Cormorant_Garamond, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import CursorProvider from "@/components/cursor";
 import { ThemeProvider } from "@/components/theme-provider";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
@@ -12,11 +12,11 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
@@ -159,7 +159,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${cormorant.variable} ${jetbrainsMono.variable} bg-[#f5f4f2]`}
+      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} bg-[#f5f4f2]`}
     >
       <head>
         <script
