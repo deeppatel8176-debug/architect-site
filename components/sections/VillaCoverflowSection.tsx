@@ -288,18 +288,6 @@ export default function VillaCoverflowSection() {
                         <polyline points="12 5 19 12 12 19" />
                       </svg>
                     </button>
-
-                    {proj.has3DModel && proj.villaModelIndex !== undefined && (
-                      <button
-                        type="button"
-                        onClick={() => handleView3D(proj.villaModelIndex!)}
-                        className="text-[11px] font-mono text-neutral-500 hover:text-black flex items-center gap-1 cursor-pointer"
-                        title="Load this estate into the 3D Viewer"
-                      >
-                        <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                        <span>Interactive 3D</span>
-                      </button>
-                    )}
                   </div>
                 </div>
               </motion.article>

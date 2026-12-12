@@ -47,7 +47,7 @@ const PROCESS_STEPS = [
     phase: "Immersive Simulation",
     description:
       "Creation of high-fidelity 3D renders and interactive WebGL spatial twins. Clients walk through digital spaces to evaluate scale, daylight penetration, and material textures before groundbreaking.",
-    deliverable: "Interactive 3D Walkthrough & Render Suite",
+    deliverable: "Spatial Walkthrough & Render Suite",
   },
   {
     step: "05",
@@ -197,7 +197,7 @@ export default function DesignProcessSection() {
         >
           <div className="text-xs leading-relaxed text-neutral-500 max-w-xl">
             <span className="font-semibold text-neutral-800 block mb-0.5">Scope Transparency:</span>
-            Every commission is customized. Services such as interactive 3D digital twins, municipal sanction coordination, and periodic site reviews are clearly defined within the formal project agreement.
+            Every commission is customized. Services such as spatial digital visualization, municipal sanction coordination, and periodic site reviews are clearly defined within the formal project agreement.
           </div>
 
           <a

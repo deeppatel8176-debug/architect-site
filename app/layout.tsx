@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s | Siddhatva Design",
   },
   description:
-    "Siddhatva Design is a premium architecture and interior design studio crafting luxury contemporary villas, bespoke residential sanctuaries, and interactive 3D spatial simulations.",
+    "Siddhatva Design is a premium architecture and interior design studio crafting luxury contemporary villas, bespoke residential sanctuaries, and bespoke spatial simulations.",
   keywords: [
     "Siddhatva Design",
     "Luxury Architecture",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Siddhatva Design | Architecture, Experienced Differently",
     description:
-      "Thoughtfully designed spaces. Immersive visualizations. Architecture shaped around the way you live. Explore contemporary luxury villas and interactive 3D spatial twins.",
+      "Thoughtfully designed spaces. Immersive visualizations. Architecture shaped around the way you live. Explore contemporary luxury villas and architectural spatial twins.",
     url: siteUrl,
     siteName: "Siddhatva Design",
     images: [

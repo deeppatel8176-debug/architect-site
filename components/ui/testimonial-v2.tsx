@@ -19,7 +19,7 @@ const DEMO_TESTIMONIALS: TestimonialItem[] = [
   {
     id: "test-1",
     quote:
-      "Siddhatva Design completely transformed our private residence vision. Experiencing our home as an interactive 3D digital twin prior to groundbreaking gave our family total confidence in every spatial volume and daylight angle.",
+      "Siddhatva Design completely transformed our private residence vision. Experiencing our home through spatial architectural visualization prior to groundbreaking gave our family total confidence in every spatial volume and daylight angle.",
     clientName: "Private Villa Patron",
     clientRole: "Commission Client",
     projectName: "The Monolith Sanctuary",

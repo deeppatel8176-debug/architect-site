@@ -164,7 +164,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       "Conceived as an experimental research model by Siddhatva Design's visualization atelier, this concept examines how continuous geometric surfaces can unite structural load-bearing with sculptural beauty.",
     materials: ["Glass-Fiber Reinforced Concrete", "Curved Thermo-Insulated Glass", "Sculpted Basalt", "Titanium Composite"],
     specifications: [
-      { label: "Format", value: "Real-time Interactive 3D Digital Twin" },
+      { label: "Format", value: "Real-time Architectural Digital Twin" },
       { label: "Model Scale", value: "Sub-millimeter Architectural BIM" },
       { label: "Simulation", value: "Solar Azimuth & Wind Mapping" },
       { label: "Status", value: "Ready for Client Customization" },

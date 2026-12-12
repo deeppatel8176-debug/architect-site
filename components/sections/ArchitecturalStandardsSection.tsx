@@ -161,7 +161,7 @@ export default function ArchitecturalStandardsSection() {
             variants={fadeUp}
             className="mt-4 text-[15px] sm:text-base leading-relaxed text-neutral-600 max-w-[52ch]"
           >
-            From raw topographical concept to furnished interior sanctuary and interactive 3D twins, we provide unified architectural services that protect the integrity of your vision throughout every stage.
+            From raw topographical concept to furnished interior sanctuary and bespoke spatial visualization, we provide unified architectural services that protect the integrity of your vision throughout every stage.
           </motion.p>
         </motion.div>
 

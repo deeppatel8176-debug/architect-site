@@ -33,7 +33,7 @@ const STUDIO_LOCATIONS = [
   },
   {
     region: "Virtual & Global Commissions",
-    location: "Online Video & Interactive 3D BIM Consultation",
+    location: "Online Video & Architectural BIM Consultation",
     focus: "Worldwide private client advisory, 3D digital twins & spatial planning",
     consultation: "Scheduled across international time zones",
     hours: "Flexible client coordination",
@@ -43,7 +43,7 @@ const STUDIO_LOCATIONS = [
 const COMMISSION_CATEGORIES = [
   "Bespoke Villa Architecture",
   "Luxury Residence Interior Architecture",
-  "Interactive 3D Digital Twin Simulation",
+  "Architectural Visualization & Spatial Twin",
   "Residential Renovation & Remodeling",
   "Plot Feasibility & Preliminary Advisory",
 ];

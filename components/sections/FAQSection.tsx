@@ -15,7 +15,7 @@ const FAQS: FAQItem[] = [
       "Siddhatva Design specializes in contemporary residential architecture, bespoke luxury villas, tailored interior design, photorealistic 3D visualization, and residential renovation. We guide projects from initial concept and municipal coordination through to construction documentation.",
   },
   {
-    question: "Can I explore my project in interactive 3D before construction?",
+    question: "Can I explore my project in 3D before construction?",
     answer:
       "Yes. A cornerstone of our studio practice is high-fidelity 3D spatial simulation. Clients can walk through digital twins of their proposed residence on desktop or mobile, examining daylight orientation, scale, and material finishes before breaking ground.",
   },

@@ -95,7 +95,7 @@ export default function FooterBlock() {
               </Link>
 
               <p className="text-xs sm:text-sm leading-relaxed text-neutral-600 max-w-md">
-                Contemporary architecture and spatial design studio specializing in bespoke luxury villas, residential interiors, and interactive 3D digital twins.
+                Contemporary architecture and spatial design studio specializing in bespoke luxury villas, residential interiors, and architectural visualization.
               </p>
             </div>
 
